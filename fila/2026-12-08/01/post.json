@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-08-01",
+  "pauta_id": "P008",
+  "ebook": "PNSR",
+  "tipo": "carrossel",
+  "horario": "06:00",
+  "tema": "cafe",
+  "slides": [
+    {
+      "layout": "capa",
+      "etiqueta": "Seu sistema de alerta",
+      "titulo": "4 sinais de que\nvocê está prestes\na se calar\nde novo.",
+      "subtitulo": "Seu corpo sabe antes da sua mente."
+    },
+    {
+      "layout": "texto",
+      "titulo": "Antes de ceder",
+      "texto": "Quase sempre\nexiste um aviso.\n\nUm segundo antes\nde você engolir\no que ia dizer."
+    },
+    {
+      "layout": "texto",
+      "titulo": "1. No corpo",
+      "texto": "Aperto no peito.\nGarganta fechada.\nEstômago contraído.\nOmbros tensos."
+    },
+    {
+      "layout": "texto",
+      "titulo": "2. Na emoção",
+      "texto": "Uma ansiedade\nque chega de repente.\nVontade de sair\ndali correndo.\nA sensação de que\nnão adianta falar."
+    },
+    {
+      "layout": "texto",
+      "titulo": "3. No pensamento",
+      "texto": "\"Melhor deixar\npara lá.\"\n\"Não quero\ncriar problema.\"\n\"Ele vai ficar bravo.\""
+    },
+    {
+      "layout": "texto",
+      "titulo": "4. No jeito de agir",
+      "texto": "Você fala mais baixo.\nConcorda com o que\nnão concorda.\nMuda de assunto."
+    },
+    {
+      "layout": "texto",
+      "titulo": "Quando perceber",
+      "texto": "Diga para si mesma:\n\"Estou no meu padrão.\nPosso pausar.\"\n\nSó dar nome\njá cria um pouco\nde distância."
+    },
+    {
+      "layout": "fechamento",
+      "titulo": "Qual é o seu\nprimeiro sinal?",
+      "texto": "Salve para lembrar\nna próxima conversa difícil.\nE conte aqui embaixo\nonde ele aparece em você."
+    }
+  ],
+  "legenda": "Antes de você ceder, quase sempre aparece um aviso. No corpo, na emoção, no pensamento ou no jeito de agir.\n\nCada mulher tem o seu sinal. Quanto mais você reconhece o seu, mais cedo consegue pausar antes de ceder no automático.\n\nO seu aparece primeiro onde?\n\n#relacionamento #amorproprio #mulheres40mais #autoconhecimento #dependenciaemocional",
+  "observacao_interna": "Promessa Não Sustenta Relacionamento, 'Os Sinais Precoces: Seu Sistema de Alerta' (sinais físicos, emocionais, de pensamento e de comportamento, texto quase literal; 'Seu corpo sabe antes da sua mente'; 'Seu sinal pessoal é único. Quanto mais você o reconhece, mais rápido consegue pausar') e 'Como Pausar no Momento Crítico' (passo 2 'Nomear já cria distância'; frase 'Estou no meu padrão. Posso pausar.' do 'Coloque em prática hoje'). Abertura: lista prática. Não repete as frases âncora do Detox usadas em P025 (17/11). Sinais emocionais adaptados ('vontade de desaparecer' virou 'sair dali correndo'; 'não vale a pena' virou 'não adianta falar') para não soar como ideação de risco fora de contexto."
+}

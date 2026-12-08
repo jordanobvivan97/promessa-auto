@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-08-03",
+  "pauta_id": "P051",
+  "ebook": "101",
+  "tipo": "carrossel",
+  "horario": "19:00",
+  "tema": "rose",
+  "slides": [
+    {
+      "layout": "capa",
+      "etiqueta": "Depois da briga",
+      "titulo": "Dois dias\nsem se falar.\nEla pegou\no telefone.",
+      "subtitulo": "E, dessa vez, não ligou\npara pedir desculpa por tudo."
+    },
+    {
+      "layout": "texto",
+      "titulo": "O jeito antigo",
+      "texto": "Antes, ela voltava\nsempre do mesmo jeito.\n\nAssumindo a culpa\nsozinha.\nSó para a paz\nvoltar logo."
+    },
+    {
+      "layout": "texto",
+      "titulo": "Dessa vez,\ncomeçou assim",
+      "texto": "\"Eu pensei muito\nsobre o que aconteceu.\nNão quero deixar\nas coisas assim.\nVocê estaria disposto\na conversar?\""
+    },
+    {
+      "layout": "texto",
+      "titulo": "Assumiu a parte dela.\nSó a dela.",
+      "texto": "\"Eu percebi que\neu também contribuí\npara o que aconteceu.\nQuero assumir isso\ne tentar de um\nlugar diferente.\""
+    },
+    {
+      "layout": "texto",
+      "titulo": "Ouviu antes\nde falar",
+      "texto": "\"Antes de dizer\no que eu sinto,\nqueria ouvir você.\nO que aconteceu\nda sua perspectiva?\""
+    },
+    {
+      "layout": "texto",
+      "titulo": "Disse o que\nprecisava mudar",
+      "texto": "\"Se a gente vai\ntentar de novo,\nalgumas coisas\nprecisam ser diferentes.\nPosso te dizer o que\né importante para mim?\""
+    },
+    {
+      "layout": "texto",
+      "titulo": "E o que\nnão volta",
+      "texto": "\"Eu estou disposta\na seguir em frente.\nMas o que aconteceu\nnão pode se repetir.\nIsso é inegociável\npara mim.\""
+    },
+    {
+      "layout": "fechamento",
+      "titulo": "Fazer as pazes\nnão precisa custar\nvocê inteira.",
+      "texto": "Salve para a próxima vez\nque for você a dar\no primeiro passo.\nE envie para uma amiga\nque sempre volta pedindo desculpa."
+    }
+  ],
+  "legenda": "Fazer as pazes não precisa significar assumir a culpa sozinha.\n\nDá para reabrir a conversa com cuidado, reconhecer a sua parte, ouvir o outro e dizer com clareza o que precisa mudar. Quando voltar faz sentido para você.\n\nDepois da última briga, quem deu o primeiro passo?\n\n#conversasdificeis #relacionamento #amorproprio #mulheres40mais #limites",
+  "observacao_interna": "101 Scripts Para Conversas Difíceis, cap. 7, scripts 83 (iniciar reconciliação), 85 (reconhecer sua parte), 86 (ouvir antes de falar), 88 (combinar o que muda) e 91 (o que não pode se repetir), adaptados com leveza e sem travessão. Abertura: cena curta em terceira pessoa. Não repete a citação 'coragem, escolha x medo' nem 'reconciliar não é apagar' usadas em P052 (22/11)."
+}
