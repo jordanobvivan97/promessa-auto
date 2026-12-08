@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-09-03",
+  "pauta_id": "P055",
+  "ebook": "PNSR",
+  "tipo": "carrossel",
+  "horario": "19:00",
+  "tema": "papel",
+  "slides": [
+    {
+      "layout": "capa",
+      "etiqueta": "Concordar x ouvir",
+      "titulo": "Você não precisa\nque ele concorde.\nPrecisa que\nele ouça.",
+      "subtitulo": "Parecem iguais.\nNão são."
+    },
+    {
+      "layout": "texto",
+      "titulo": "Quando você\ntenta falar",
+      "texto": "E ele se defende\nantes de você terminar,\na conversa vira\numa disputa\nde quem tem razão.\n\nE o que você sente\nfica para trás."
+    },
+    {
+      "layout": "texto",
+      "titulo": "Concordar",
+      "texto": "É ele achar\nque você está certa.\n\nIsso não depende\nde você."
+    },
+    {
+      "layout": "texto",
+      "titulo": "Ouvir",
+      "texto": "É ele saber\no que você sente.\nMesmo vendo\nde outro jeito.\n\nIsso você\npode pedir."
+    },
+    {
+      "layout": "texto",
+      "titulo": "Quando ele\nse defende",
+      "texto": "\"Não estou\nte atacando.\nEstou tentando\nte dizer como\nme sinto.\""
+    },
+    {
+      "layout": "texto",
+      "titulo": "Quando é difícil\nde ouvir",
+      "texto": "\"Eu entendo que\nisso é difícil de ouvir.\nE é importante\npara mim\nque você saiba.\""
+    },
+    {
+      "layout": "texto",
+      "titulo": "Quando vira\ndisputa",
+      "texto": "\"Não preciso que\nvocê concorde.\nPreciso que\nvocê me ouça.\""
+    },
+    {
+      "layout": "fechamento",
+      "titulo": "Ser ouvida\nnão é pedir demais.",
+      "texto": "Salve para ter as frases\nà mão na próxima conversa.\nE comente qual delas\nvocê mais precisa dizer."
+    }
+  ],
+  "legenda": "Esperar que ele concorde pode deixar a conversa travada para sempre. Pedir que ele ouça é outra coisa.\n\nVocê não precisa vencer a discussão para ter o direito de dizer o que sente.\n\nQual dessas frases você gostaria de ter dito antes?\n\n#conversasdificeis #relacionamento #amorproprio #mulheres40mais #limites",
+  "observacao_interna": "Promessa Não Sustenta Relacionamento, Categoria 5 'Quando Há Defensividade', scripts 19 ('Não estou te atacando. Estou tentando te dizer como me sinto'), 20 ('Eu entendo que isso é difícil de ouvir. E é importante para mim que você saiba') e 21 ('Não preciso que você concorde. Preciso que você me ouça'), literais. Abertura: contraste. Não usa os scripts 29 a 35 do 101 (P028 e P031) e não repete a cena curta do 19:00 de 08/12. Escolhida no lugar de P073 porque o antídoto da defensividade ('assuma responsabilidade') pede cuidado extra com um público que já se culpa demais; P073 segue livre no banco."
+}
