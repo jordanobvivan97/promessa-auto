@@ -1,0 +1,14 @@
+{
+  "atualizado_em": "2026-12-09",
+  "posts_por_dia": 3,
+  "reels_por_dia": 1,
+  "carrosseis_por_dia": 2,
+  "mudou": false,
+  "anterior": null,
+  "motivo": "amostra insuficiente: 0 reels e 16 carrosséis nos últimos 21 dias (mínimo 10 de cada)",
+  "amostra": {
+    "reels": 0,
+    "carrosseis": 16
+  },
+  "ultima_mudanca": null
+}

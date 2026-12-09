@@ -96,3 +96,4 @@ if __name__ == "__main__":
     freio(coletar())
     import comparar  # noqa: E402  (mesma pasta)
     comparar.main()
+    comparar.decidir_mistura()

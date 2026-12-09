@@ -14,7 +14,7 @@ Este arquivo é o roteiro que o Claude segue toda noite, na tarefa agendada, par
 ## 2. Montar o lote de amanhã
 
 - Quantidade: `posts_por_dia`. Horários: os primeiros N de `marca.json`; se N for maior que a lista, distribua entre 06h e 21h com pelo menos 2h30 de intervalo.
-- Mistura padrão com 3 posts: 2 carrosséis e 1 reel (o reel substituiu o estático em 09/12/2026). Com 4 ou 5: no máximo 1 reel a cada 2 carrosséis. Não produzir mais estático, a não ser que o Jordano peça.
+- Mistura de formatos: `metricas/mistura.json` manda (`reels_por_dia` e `carrosseis_por_dia`; o resto do volume é carrossel). O GitHub reavalia sozinho a cada 14 dias, comparando reel e carrossel do mesmo período (21 dias, 10+ de cada): se um formato tiver alcance mediano 30%+ maior sem perder salvamentos/envios, ganha 1 post por dia; sempre fica pelo menos 1 reel e 1 carrossel. Sem o arquivo: 2 carrosséis e 1 reel. Se `mudou` for true e o lote anterior ainda não citou, avise no resumo e na notificação ("Formato: agora X carrosséis e Y reels por dia, porque ..."). Não produzir estático, a não ser que o Jordano peça.
 - Nunca dois posts do mesmo ebook no mesmo dia. Nunca o mesmo tema visual (`papel`, `cafe`, `rose`) em posts seguidos.
 - Varie a abertura: carta, pergunta direta, cena curta (história em terceira pessoa), contraste "isso x aquilo", lista prática. Não repita o mesmo tipo de abertura no mesmo dia.
 - Carrossel: 5 a 8 slides. Slide 1 é `capa`; o último é `fechamento` com um pedido de ação (salvar, enviar para alguém, comentar). Um slide, uma ideia.

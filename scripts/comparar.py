@@ -138,3 +138,61 @@ def main(hoje=None):
 
 if __name__ == "__main__":
     main()
+
+
+# ----------------------------------------------------------------------------------------------
+# Mistura de formatos automática (quantos reels e quantos carrosséis por dia)
+# ----------------------------------------------------------------------------------------------
+MISTURA_JANELA = 21      # compara só posts do mesmo período, para a época não confundir o formato
+MISTURA_INTERVALO = 14   # dias mínimos entre duas mudanças
+MISTURA_MIN = 10         # posts de cada formato na janela
+
+
+def decidir_mistura(hoje=None):
+    """Grava metricas/mistura.json com reels_por_dia. Muda no máximo 1 por avaliação, sempre deixando
+    pelo menos 1 reel e 1 carrossel por dia (os dois continuam sendo testados)."""
+    hoje = hoje or date.today()
+    arq = RAIZ / "metricas" / "mistura.json"
+    ant = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+    freio = RAIZ / "metricas" / "freio.json"
+    marca = json.loads((RAIZ / "marca.json").read_text(encoding="utf-8"))
+    total = (json.loads(freio.read_text(encoding="utf-8")) if freio.exists() else {}).get(
+        "posts_por_dia", marca["posts_por_dia"])
+    reels = ant.get("reels_por_dia", 1)
+    reels = max(1, min(reels, total - 1))
+    ultima = ant.get("ultima_mudanca")
+    linhas = [r for r in carregar(hoje) if date.fromisoformat(r["data"]) >= hoje - timedelta(days=MISTURA_JANELA)]
+    por = {t: [r for r in linhas if r.get("tipo") == t] for t in ("reel", "carrossel")}
+    n_r, n_c = len(por["reel"]), len(por["carrossel"])
+    info = {"reels": n_r, "carrosseis": n_c}
+    motivo = f"amostra insuficiente: {n_r} reels e {n_c} carrosséis nos últimos {MISTURA_JANELA} dias (mínimo {MISTURA_MIN} de cada)"
+    novo = reels
+    if ultima and (hoje - date.fromisoformat(ultima)).days < MISTURA_INTERVALO:
+        motivo = f"última mudança em {ultima}; próxima avaliação após {MISTURA_INTERVALO} dias"
+    elif n_r >= MISTURA_MIN and n_c >= MISTURA_MIN:
+        med = {t: {i: statistics.median(x[i] for x in rs) for i in ("alcance", "salvos_envios")}
+               for t, rs in por.items()}
+        info.update({f"mediana_{t}": v for t, v in med.items()})
+        r, c = med["reel"], med["carrossel"]
+        if c["alcance"] > 0 and (r["alcance"] - c["alcance"]) / c["alcance"] >= DIFERENCA_MIN \
+                and r["salvos_envios"] >= c["salvos_envios"]:
+            novo = min(total - 1, reels + 1)
+            motivo = (f"reel com alcance mediano {r['alcance']:g} x {c['alcance']:g} do carrossel "
+                      f"(+{(r['alcance'] - c['alcance']) / c['alcance']:.0%}) sem perder salvamentos/envios")
+        elif r["alcance"] > 0 and (c["alcance"] - r["alcance"]) / r["alcance"] >= DIFERENCA_MIN \
+                and c["salvos_envios"] >= r["salvos_envios"]:
+            novo = max(1, reels - 1)
+            motivo = (f"carrossel com alcance mediano {c['alcance']:g} x {r['alcance']:g} do reel "
+                      f"(+{(c['alcance'] - r['alcance']) / r['alcance']:.0%}) sem perder salvamentos/envios")
+        else:
+            motivo = f"sem diferença de {DIFERENCA_MIN:.0%} entre reel e carrossel: mantém"
+        if novo == reels and "mantém" not in motivo:
+            motivo += " (já no limite de 1 de cada formato por dia)"
+    mudou = novo != reels
+    saida = {"atualizado_em": hoje.isoformat(), "posts_por_dia": total, "reels_por_dia": novo,
+             "carrosseis_por_dia": total - novo, "mudou": mudou, "anterior": reels if mudou else ant.get("anterior"),
+             "motivo": motivo, "amostra": info,
+             "ultima_mudanca": hoje.isoformat() if mudou else ultima}
+    arq.write_text(json.dumps(saida, ensure_ascii=False, indent=2, default=float), encoding="utf-8")
+    print(f"Mistura: {total - novo} carrossel(éis) + {novo} reel(s) por dia; {motivo}")
+    return saida
