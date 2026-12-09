@@ -141,11 +141,38 @@ def validar_post(pasta):
     return erros, avisos
 
 
+def checar_mistura(pasta_dia):
+    """No lote do dia, a quantidade de cada formato tem que bater com metricas/mistura.json."""
+    import comparar
+    dia = Path(pasta_dia).name
+    try:
+        date.fromisoformat(dia)
+    except ValueError:
+        return []
+    if dia < comparar.VALE_A_PARTIR_DE:
+        return []
+    esperado = comparar.mistura_do_dia(dia)
+    tem = {f: 0 for f in esperado}
+    for pj in Path(pasta_dia).glob("*/post.json"):
+        q = json.loads(pj.read_text(encoding="utf-8"))
+        if q.get("repost_de") or q.get("teste"):
+            continue
+        tem[q["tipo"]] = tem.get(q["tipo"], 0) + 1
+    if tem != esperado:
+        return [f"mistura do dia errada: tem {tem}, o esperado para {dia} é {esperado} "
+                f"(python scripts/comparar.py --mistura {dia})"]
+    return []
+
+
 def main(alvos):
     falhou = False
     pastas = []
     for a in alvos:
         a = Path(a)
+        if not (a / "post.json").exists():
+            for e in checar_mistura(a):
+                print(f"[ERRO] {a}\n   x {e}")
+                falhou = True
         pastas += [a] if (a / "post.json").exists() else sorted(x for x in a.iterdir() if (x / "post.json").exists())
     for pasta in pastas:
         erros, avisos = validar_post(pasta)
