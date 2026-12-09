@@ -1,0 +1,54 @@
+{
+  "id": "2026-12-10-01",
+  "pauta_id": "P062",
+  "ebook": "PNSR",
+  "tipo": "carrossel",
+  "horario": "06:00",
+  "tema": "rose",
+  "cta": 3,
+  "slides": [
+    {
+      "layout": "capa",
+      "etiqueta": "Cuidado de mão única",
+      "titulo": "Ela lembrou\nda consulta dele.\nEle esqueceu\na dela.",
+      "subtitulo": "E ela ainda achou que pedir\nera demais."
+    },
+    {
+      "layout": "texto",
+      "titulo": "Relacionamento\nnão é 80/20",
+      "texto": "Você lembra, organiza,\npergunta, espera.\n\nCuidado precisa ir\ne precisa voltar."
+    },
+    {
+      "layout": "texto",
+      "titulo": "O mínimo\nnão é luxo",
+      "texto": "É a base.\nSem ela, ninguém\nconsegue ficar bem\nnuma relação.\n\nSão quatro coisas."
+    },
+    {
+      "layout": "texto",
+      "titulo": "1. Respeito\nna conversa",
+      "texto": "Grito, xingamento\ne sarcasmo cruel\nnão são aceitáveis.\n\nNem no meio\nde uma briga."
+    },
+    {
+      "layout": "texto",
+      "titulo": "2. Espaço para dizer\no que precisa",
+      "texto": "Sem ser ridicularizada.\nSem ser ignorada.\n\nSem ser punida\npor ter falado."
+    },
+    {
+      "layout": "texto",
+      "titulo": "3. Cuidado\nque volta",
+      "texto": "A consulta dele importa.\nA sua também.\n\nO cansaço dele importa.\nO seu também."
+    },
+    {
+      "layout": "texto",
+      "titulo": "4. A verdade",
+      "texto": "Você merece saber\no que está acontecendo\nna sua própria relação.\n\nSem precisar adivinhar."
+    },
+    {
+      "layout": "fechamento",
+      "titulo": "Isso não é\npedir demais.\nÉ o mínimo.",
+      "texto": "Salve para reler quando duvidar.\n\nPromessa não sustenta relacionamento.\nO que muda é o que você faz.\nGuia no link da bio."
+    }
+  ],
+  "legenda": "Respeito na conversa, espaço para falar, cuidado que volta e verdade. Nada disso é exigência de mulher difícil.\n\nQual dessas quatro coisas mais faz falta para você hoje?\n\nSe na sua casa existe medo, ameaça ou humilhação, procure apoio. Ligue 180, é gratuito e funciona 24 horas.\n\nPromessa não sustenta relacionamento. O que muda é o que você faz. Guia no link da bio.\n\n#relacionamento #reciprocidade #amorproprio #mulheres40mais #limites",
+  "observacao_interna": "Promessa Não Sustenta Relacionamento, cap. 6 'Seus Mínimos Inegociáveis': respeito na comunicação (gritar, xingar e sarcasmo cruel não são aceitáveis, em nenhum nível de conflito), espaço para expressar necessidades (sem ser ridicularizada, ignorada ou punida), reciprocidade ('um relacionamento saudável não é 80/20'), honestidade básica; 'Esses não são pedidos excessivos. São o mínimo'. A cena da consulta é ilustrativa. Abertura: cena curta. Não usa o recorte preferência x mínimo (P044)."
+}
