@@ -1,0 +1,27 @@
+{
+  "assinatura": "f1cde3d57c6577b4",
+  "voice_id": "KHmfNHtEjHhLK9eER20w",
+  "narrado_em": "2026-12-09T01:16-03:00",
+  "inicios": [
+    0.0,
+    3.901,
+    5.759,
+    7.001,
+    8.429,
+    10.391,
+    13.015,
+    14.896,
+    17.891,
+    20.678,
+    23.081
+  ],
+  "render": [
+    "tela-01.jpg",
+    "tela-02.jpg",
+    "tela-03.jpg",
+    "tela-04.jpg",
+    "tela-05.jpg",
+    "capa.jpg",
+    "reel.mp4 (25.6s)"
+  ]
+}

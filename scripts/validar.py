@@ -125,7 +125,7 @@ def validar_post(pasta):
                 if alvo not in norm_cta(ult.get("titulo", "") + " " + ult.get("texto", "")):
                     erros.append(f"último slide/tela sem o CTA {i}: '{ctas[i]}'")
             ant = cta_anterior(pasta, p)
-            if ant is not None and ant == i:
+            if ant is not None and ant == i and not p.get("repost_de"):
                 erros.append(f"CTA {i} repetido do post anterior; use o próximo da vez ({(ant + 1) % len(ctas)})")
     if EMOJI.search("\n".join(todos_textos(p)[1:])):
         erros.append("emoji no texto dos slides (a fonte não tem o desenho; emoji só na legenda)")
