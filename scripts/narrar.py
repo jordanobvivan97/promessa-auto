@@ -21,6 +21,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reel  # noqa: E402
+from validar import EMOJI  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 TZ = ZoneInfo("America/Sao_Paulo")
@@ -32,7 +33,7 @@ def textos(post):
     out = []
     for s in post["slides"]:
         for b in reel.blocos_da_tela(s):
-            out.append(" ".join(b.replace('"', "").split()))
+            out.append(" ".join(EMOJI.sub("", b).replace('"', "").split()))
     return out
 
 

@@ -29,5 +29,11 @@
     },
     "espera_max_min": 60
   },
-  "cta_obrigatorio": "Guia completo no link da bio."
+  "ctas": [
+    "Se você se viu nesse vídeo, o guia completo está no link da bio.",
+    "Eu escrevi um guia sobre esse ciclo. Tá no link do perfil.",
+    "Quer entender por que isso se repete? O guia tá no link da bio 🤍",
+    "Promessa não sustenta relacionamento. O que muda é o que você faz. Guia no link da bio."
+  ],
+  "_ctas_regra": "Revezar em ordem (0,1,2,3,0...) um por post; o post grava o índice em 'cta'. Fora de vídeo, 'nesse vídeo' vira 'nesse post'. Emoji só na legenda."
 }

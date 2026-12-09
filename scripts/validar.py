@@ -32,6 +32,31 @@ def pautas_recentes(dias=30, excluir=None):
     return usadas
 
 
+EMOJI = re.compile("[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F\u200D]")
+
+
+def norm_cta(t):
+    t = EMOJI.sub("", t).lower().replace("nesse post", "nesse vídeo")
+    return " ".join(t.split()).strip()
+
+
+def cta_anterior(pasta, p):
+    """Índice de CTA do post imediatamente anterior (por dia e horário) na fila ou nos publicados."""
+    chave = (Path(pasta).resolve().parent.name, p["horario"])
+    melhor = None
+    for base in ("fila", "publicados"):
+        for pj in (RAIZ / base).glob("*/*/post.json"):
+            if pj.parent.resolve() == Path(pasta).resolve():
+                continue
+            q = json.loads(pj.read_text(encoding="utf-8"))
+            if not isinstance(q.get("cta"), int):
+                continue
+            k = (pj.parent.parent.name, q.get("horario", ""))
+            if k < chave and (melhor is None or k > melhor[0]):
+                melhor = (k, q["cta"])
+    return melhor[1] if melhor else None
+
+
 def todos_textos(p):
     out = [p.get("legenda", "")]
     for s in p["slides"]:
@@ -86,15 +111,24 @@ def validar_post(pasta):
     if any(w in junto.lower() for w in SENSIVEIS) and not ("180" in p["legenda"] or "188" in p["legenda"]):
         erros.append("tema sensível sem indicação de ajuda (Ligue 180 / CVV 188) na legenda")
     marca = json.loads((RAIZ / "marca.json").read_text(encoding="utf-8"))
-    cta = marca.get("cta_obrigatorio")
-    if cta:
-        alvo = " ".join(cta.lower().rstrip(".").split())
-        if alvo not in " ".join(p["legenda"].lower().split()):
-            erros.append(f"legenda sem o CTA obrigatório: '{cta}'")
-        if p["tipo"] in ("carrossel", "reel"):
-            ult = p["slides"][-1]
-            if alvo not in " ".join((ult.get("texto", "") + " " + ult.get("titulo", "")).lower().split()):
-                erros.append(f"último slide/tela sem o CTA obrigatório: '{cta}'")
+    ctas = marca.get("ctas") or []
+    if ctas:
+        i = p.get("cta")
+        if not isinstance(i, int) or not 0 <= i < len(ctas):
+            erros.append(f"falta o campo 'cta' (índice de 0 a {len(ctas) - 1} da lista 'ctas' em marca.json)")
+        else:
+            alvo = norm_cta(ctas[i])
+            if alvo not in norm_cta(p["legenda"]):
+                erros.append(f"legenda sem o CTA {i}: '{ctas[i]}'")
+            if p["tipo"] in ("carrossel", "reel"):
+                ult = p["slides"][-1]
+                if alvo not in norm_cta(ult.get("titulo", "") + " " + ult.get("texto", "")):
+                    erros.append(f"último slide/tela sem o CTA {i}: '{ctas[i]}'")
+            ant = cta_anterior(pasta, p)
+            if ant is not None and ant == i:
+                erros.append(f"CTA {i} repetido do post anterior; use o próximo da vez ({(ant + 1) % len(ctas)})")
+    if EMOJI.search("\n".join(todos_textos(p)[1:])):
+        erros.append("emoji no texto dos slides (a fonte não tem o desenho; emoji só na legenda)")
     if "link na bio" in junto.lower() or "link da bio" in junto.lower():
         if not marca.get("link_bio_ativo"):
             erros.append("CTA de link na bio, mas a página de vendas ainda não está ativa")
