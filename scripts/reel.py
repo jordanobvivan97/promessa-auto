@@ -25,9 +25,9 @@ LARG_TEXTO = 800  # centralizado: de 140 a 940, longe dos ícones da direita
 
 FADE = 0.45       # entrada de cada bloco
 SUBIDA = 26       # pixels que o bloco sobe enquanto aparece
-TROCA = 0.35      # fade de saída entre telas
+TROCA = 0.25      # fade de saída entre telas
 FIM_EXTRA = 1.0   # segura a última tela um pouco mais
-PAUSA_FALA = 0.35 # respiro depois de cada frase narrada
+ANTECIPA = 0.12   # com narração, o texto aparece um instante antes da voz
 
 
 def tempo_leitura(texto):
@@ -113,37 +113,42 @@ def suave(x):
     return x * x * (3 - 2 * x)
 
 
-def roteiro(post, duracoes=None):
-    """Lista de (base, camadas, entradas, duração, tema) por tela, e os inícios de cada fala no vídeo.
+def roteiro(post, inicios=None, fim_audio=None):
+    """Lista de (base, camadas, entradas, duração, tema) por tela.
 
-    Sem narração, o tempo de cada bloco vem do número de palavras. Com narração, `duracoes` traz a
-    duração do áudio de cada bloco (na ordem das telas) e o bloco fica na tela o tempo da fala.
+    Sem narração, o tempo de cada bloco vem do número de palavras. Com narração (uma fala contínua),
+    `inicios` traz o segundo em que cada bloco começa a ser dito, e o bloco aparece nesse instante.
     """
     t = R.TEMAS[post.get("tema", "papel")]
     marca = json.loads((R.RAIZ / "marca.json").read_text(encoding="utf-8"))["assinatura_rodape"]
-    telas, falas = [], []
     n = len(post["slides"])
-    k = 0
-    inicio_tela = 0.0
-    for i, s in enumerate(post["slides"]):
-        base = fundo_tela(t, s, marca)
-        camadas = layout_tela(t, s)
-        blocos = blocos_da_tela(s)
+    preparadas = [(fundo_tela(t, s, marca), layout_tela(t, s), blocos_da_tela(s)) for s in post["slides"]]
+    telas = []
+    if inicios:
+        # o texto entra um pouco antes da voz; a tela troca quando a primeira frase da próxima vai ser dita
+        aparece = [max(0.0, x - ANTECIPA) for x in inicios]
+        primeiros, k = [], 0
+        for _, _, blocos in preparadas:
+            primeiros.append(k)
+            k += len(blocos)
+        cortes = [0.0] + [aparece[primeiros[i]] for i in range(1, n)] + [fim_audio + FIM_EXTRA]
+        for i, (base, camadas, blocos) in enumerate(preparadas):
+            ini = cortes[i]
+            dur = cortes[i + 1] - ini
+            entradas = [aparece[primeiros[i] + j] - ini for j in range(len(blocos))]
+            if i == 0:
+                entradas[0] = -FADE  # o gancho já está na tela no primeiro quadro
+            telas.append((base, camadas, entradas, dur, t))
+        return telas
+    for i, (base, camadas, blocos) in enumerate(preparadas):
         # a primeira tela já começa com o gancho visível (é o que segura nos primeiros segundos)
         entradas, tempo = [], (-FADE if i == 0 else 0.25)
         for b in blocos:
             entradas.append(tempo)
-            if duracoes:
-                inicio_fala = max(0.0, tempo + (FADE if i == 0 else 0.15))
-                falas.append(inicio_tela + inicio_fala)
-                tempo = inicio_fala + duracoes[k] + PAUSA_FALA
-            else:
-                tempo += FADE + tempo_leitura(b)
-            k += 1
+            tempo += FADE + tempo_leitura(b)
         dur = tempo + (FIM_EXTRA if i == n - 1 else 0) + TROCA
         telas.append((base, camadas, entradas, dur, t))
-        inicio_tela += dur
-    return telas, falas
+    return telas
 
 
 def frames(telas):
@@ -168,18 +173,20 @@ def duracao_audio(arq):
     return float(out.strip())
 
 
-def renderizar_reel(pasta, vozes=None):
-    """vozes: lista de arquivos de áudio, um por bloco de texto, na ordem das telas (narração)."""
+def renderizar_reel(pasta, narracao=None):
+    """narracao: {"arquivo": caminho do áudio contínuo, "inicios": [segundo em que cada bloco começa]}."""
     pasta = Path(pasta)
     post = json.loads((pasta / "post.json").read_text(encoding="utf-8"))
     total_blocos = sum(len(blocos_da_tela(s)) for s in post["slides"])
-    if vozes is not None and len(vozes) != total_blocos:
-        raise ValueError(f"narração com {len(vozes)} áudios para {total_blocos} blocos")
+    if narracao and len(narracao["inicios"]) != total_blocos:
+        raise ValueError(f"narração com {len(narracao['inicios'])} marcações para {total_blocos} blocos")
     for velho in list(pasta.glob("tela-*.jpg")) + list(pasta.glob("slide-*.jpg")) + [pasta / "capa.jpg", pasta / "reel.mp4"]:
         if velho.exists():
             velho.unlink()
-    duracoes = [duracao_audio(v) for v in vozes] if vozes else None
-    telas, falas = roteiro(post, duracoes)
+    if narracao:
+        telas = roteiro(post, narracao["inicios"], duracao_audio(narracao["arquivo"]))
+    else:
+        telas = roteiro(post)
     saida = []
     for i, (base, camadas, entradas, dur, t) in enumerate(telas, 1):
         img = compor(base, camadas, [1] * len(camadas))
@@ -197,13 +204,12 @@ def renderizar_reel(pasta, vozes=None):
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
     trilhas = []
-    for v, ini in zip(vozes or [], falas):
-        cmd += ["-i", str(v)]
-        ms = int(ini * 1000)
-        trilhas.append(f"aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}")
+    if narracao:
+        cmd += ["-i", str(narracao["arquivo"])]
+        trilhas.append("aresample=48000,aformat=channel_layouts=stereo")
     if musica:
         cmd += ["-stream_loop", "-1", "-i", str(musica)]
-        vol = 0.12 if vozes else 0.6
+        vol = 0.12 if narracao else 0.6
         trilhas.append(f"aresample=48000,aformat=channel_layouts=stereo,volume={vol},"
                        f"afade=t=out:st={max(0, duracao - 1.5):.2f}:d=1.5")
     if trilhas:
