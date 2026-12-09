@@ -6,7 +6,7 @@ Este arquivo é o roteiro que o Claude segue toda noite, na tarefa agendada, par
 
 1. `marca.json`: horários, modo de aprovação e se o link da bio já está ativo.
 2. `metricas/freio.json` (se existir): o campo `posts_por_dia` manda no volume. Sem o arquivo, use `posts_por_dia` de `marca.json`.
-3. `metricas/posts.csv` (se existir): o que salvou e foi enviado mais. Só tire conclusão com 10 ou mais posts do mesmo tipo; abaixo disso, diga que a amostra é pequena e não mude a estratégia.
+3. `metricas/comparativo.json` (gerado todo dia pelo GitHub junto com as métricas): compara formato, horário, CTA, cor e ebook em alcance e em salvamentos + envios, só com grupos de 10+ posts e diferença de 30%+. Se a lista `conclusoes` trouxer algo que o RESUMO.md do lote anterior ainda não citou, inclua no resumo final e na notificação como SUGESTÃO ("Métricas: ..."), com os números. Nunca mude sozinho a mistura de formatos, os horários, os CTAs ou as regras por causa disso: quem decide é o Jordano. Sem conclusão nova, não fale de métricas. `metricas/posts.csv` traz os números por post (testes e reposts marcados em `teste`).
 4. Reels dos últimos 2 dias: se algum `publicados/*/*/publicado.json` tiver `"aviso"` ou algum reel da fila de hoje não tiver `narrado.json`, a narração falhou (chave, crédito ou voz do ElevenLabs): avise no resumo final.
 5. `pautas/banco.json` e as pastas `fila/` e `publicados/` dos últimos 30 dias, para não repetir pauta, abertura nem estrutura.
 6. Os ebooks do projeto Promessa, para tirar o conteúdo da fonte. Nada de inventar dado, estudo ou estatística que não esteja neles.

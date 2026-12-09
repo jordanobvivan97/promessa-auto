@@ -40,7 +40,9 @@ def coletar():
         dados = insights(pub["id"])
         linhas.append({"data": pj.parent.parent.name, "id": post["id"], "pauta_id": post["pauta_id"],
                        "ebook": post["ebook"], "tipo": post["tipo"], "tema": post.get("tema", ""),
-                       "horario": post["horario"], "permalink": pub.get("permalink", ""),
+                       "horario": post["horario"], "cta": post.get("cta", ""),
+                       "teste": "1" if (post.get("teste") or post.get("repost_de")) else "",
+                       "permalink": pub.get("permalink", ""),
                        **{m: dados.get(m, "") for m in METRICAS}})
     (RAIZ / "metricas").mkdir(exist_ok=True)
     with open(RAIZ / "metricas" / "posts.csv", "w", newline="", encoding="utf-8") as f:
@@ -51,7 +53,8 @@ def coletar():
 
 
 def mediana_alcance(linhas, ini, fim):
-    vals = [int(l["reach"]) for l in linhas if l["reach"] != "" and ini <= date.fromisoformat(l["data"]) < fim]
+    vals = [int(l["reach"]) for l in linhas
+            if l["reach"] != "" and not l.get("teste") and ini <= date.fromisoformat(l["data"]) < fim]
     return (statistics.median(vals) if vals else None), len(vals)
 
 
@@ -91,3 +94,5 @@ def freio(linhas):
 
 if __name__ == "__main__":
     freio(coletar())
+    import comparar  # noqa: E402  (mesma pasta)
+    comparar.main()
