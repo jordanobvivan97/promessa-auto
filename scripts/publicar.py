@@ -63,6 +63,13 @@ def esperar_container(cid, limite=180):
 
 def criar_containers(pasta, post, provedor):
     rel = pasta.relative_to(RAIZ).as_posix()
+    if post["tipo"] == "reel":
+        c = chamar("POST", f"{IG_USER}/media", media_type="REELS",
+                   video_url=url_imagem(f"{rel}/reel.mp4", provedor),
+                   cover_url=url_imagem(f"{rel}/capa.jpg", provedor),
+                   caption=post["legenda"], share_to_feed="true")
+        esperar_container(c["id"], limite=420)
+        return c["id"]
     imagens = sorted(pasta.glob("slide-*.jpg"))
     if post["tipo"] == "estatico":
         c = chamar("POST", f"{IG_USER}/media", image_url=url_imagem(f"{rel}/{imagens[0].name}", provedor),
@@ -105,6 +112,9 @@ def publicar_facebook(pasta, post):
             raise RuntimeError(f"facebook {caminho}: {r['error']}")
         return r
 
+    if post["tipo"] == "reel":
+        r = fb(f"{FB_PAGE}/videos", file_url=url_imagem(f"{rel}/reel.mp4"), description=texto)
+        return {"video_id": r.get("id")}
     if len(imagens) == 1:
         r = fb(f"{FB_PAGE}/photos", url=url_imagem(f"{rel}/{imagens[0].name}"), message=texto)
         return {"post_id": r.get("post_id", r.get("id"))}
@@ -154,7 +164,11 @@ def pendentes(agora):
         if erros:
             print(f"Post {pasta} reprovado na validação, NÃO publicado: {erros}", file=sys.stderr)
             continue
-        if not list(pasta.glob("slide-*.jpg")):
+        if post["tipo"] == "reel":
+            if not ((pasta / "reel.mp4").exists() and (pasta / "capa.jpg").exists()):
+                print(f"Reel sem reel.mp4/capa.jpg em {pasta}, pulando", file=sys.stderr)
+                continue
+        elif not list(pasta.glob("slide-*.jpg")):
             print(f"Sem imagens renderizadas em {pasta}, pulando", file=sys.stderr)
             continue
         lista.append(pasta)

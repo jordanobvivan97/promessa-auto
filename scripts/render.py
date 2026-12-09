@@ -2,6 +2,7 @@
 
 Uso: python scripts/render.py fila/2026-11-08/01
 Gera slide-01.jpg, slide-02.jpg... dentro da pasta do post.
+Posts com "tipo": "reel" são renderizados em vídeo pelo scripts/reel.py.
 """
 import json
 import sys
@@ -235,4 +236,10 @@ def renderizar(pasta):
 
 if __name__ == "__main__":
     for p in sys.argv[1:]:
-        print(p, renderizar(p))
+        if not (Path(p) / "post.json").exists():
+            continue
+        if json.loads((Path(p) / "post.json").read_text(encoding="utf-8")).get("tipo") == "reel":
+            from reel import renderizar_reel
+            print(p, renderizar_reel(p))
+        else:
+            print(p, renderizar(p))

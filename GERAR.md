@@ -13,11 +13,12 @@ Este arquivo é o roteiro que o Claude segue toda noite, na tarefa agendada, par
 ## 2. Montar o lote de amanhã
 
 - Quantidade: `posts_por_dia`. Horários: os primeiros N de `marca.json`; se N for maior que a lista, distribua entre 06h e 21h com pelo menos 2h30 de intervalo.
-- Mistura padrão com 3 posts: 2 carrosséis e 1 estático. Com 4 ou 5: no máximo 1 estático a cada 2 carrosséis.
+- Mistura padrão com 3 posts: 2 carrosséis e 1 reel (o reel substituiu o estático em 09/12/2026). Com 4 ou 5: no máximo 1 reel a cada 2 carrosséis. Não produzir mais estático, a não ser que o Jordano peça.
 - Nunca dois posts do mesmo ebook no mesmo dia. Nunca o mesmo tema visual (`papel`, `cafe`, `rose`) em posts seguidos.
 - Varie a abertura: carta, pergunta direta, cena curta (história em terceira pessoa), contraste "isso x aquilo", lista prática. Não repita o mesmo tipo de abertura no mesmo dia.
 - Carrossel: 5 a 8 slides. Slide 1 é `capa`; o último é `fechamento` com um pedido de ação (salvar, enviar para alguém, comentar). Um slide, uma ideia.
-- Estático: um slide `frase`, até cerca de 25 palavras.
+- Reel (texto animado, vídeo 1080x1920): `"tipo": "reel"`, de 3 a 5 telas, todas com layout `frase` e campo `texto` (a primeira pode ter `etiqueta`). Dentro de cada tela, os blocos separados por linha em branco entram um de cada vez; cada bloco com 1 a 2 linhas curtas. Tela 1 é o gancho e já aparece no primeiro quadro. A última tela é a frase central do post. No máximo 70 palavras somando as telas; mire em 15 a 25 segundos (o render mostra a duração). Pedido de ação (salvar, enviar, comentar) vai na legenda, não na tela. Pautas do banco com formato `estatico` servem de base para o reel; pauta nova de reel entra no banco com formato `reel`.
+- Áudio do reel: sai silencioso, a não ser que `marca.json` tenha `reel_audio` apontando para uma faixa livre de direitos dentro do repositório.
 - Legenda: 3 a 6 linhas curtas, uma pergunta ou convite, no máximo 5 hashtags.
 - CTA de "link na bio" só quando `link_bio_ativo` for `true`.
 
@@ -38,7 +39,7 @@ python scripts/validar.py fila/AAAA-MM-DD
 python scripts/render.py fila/AAAA-MM-DD/*
 ```
 
-Abrir todas as imagens geradas e conferir: texto inteiro visível, sem corte, legível no celular, sem erro de português. Corrigir e renderizar de novo se precisar.
+Abrir todas as imagens geradas e conferir: texto inteiro visível, sem corte, legível no celular, sem erro de português. No reel, as imagens a conferir são `capa.jpg` e `tela-NN.jpg` (estado final de cada tela); confira também que nenhuma linha ficou com uma palavra sozinha. Corrigir e renderizar de novo se precisar.
 
 ## 5. Entregar
 

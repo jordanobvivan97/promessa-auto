@@ -55,6 +55,16 @@ def validar_post(pasta):
         erros.append("estático precisa de exatamente 1 slide")
     if p["tipo"] == "carrossel" and not (3 <= n <= 10):
         erros.append("carrossel precisa de 3 a 10 slides (limite da API: 10)")
+    if p["tipo"] == "reel":
+        if not (2 <= n <= 6):
+            erros.append("reel precisa de 2 a 6 telas")
+        if any(s.get("layout") != "frase" or not s.get("texto") for s in p["slides"]):
+            erros.append("no reel, toda tela usa layout 'frase' com 'texto'")
+        palavras = sum(len(s.get("texto", "").split()) for s in p["slides"])
+        if palavras > 70:
+            erros.append(f"reel com {palavras} palavras na tela (máximo 70)")
+    if p["tipo"] not in ("carrossel", "estatico", "reel"):
+        erros.append(f"tipo inválido: {p['tipo']}")
     if not re.fullmatch(r"\d{2}:\d{2}", p["horario"]):
         erros.append("horario deve ser HH:MM")
     for s in p["slides"]:

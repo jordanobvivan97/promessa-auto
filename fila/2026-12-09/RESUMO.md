@@ -4,6 +4,7 @@
 |---|---|---|---|---|---|
 | 06:00 | carrossel (7) | P042 Limites não afastam quem te ama | MLI | cafe | Para a mulher que tem medo de colocar limite e perder quem ama. |
 | 11:00 | estático | P076 A paz que é só performance | DETOX | rose | Quanto está custando essa paz? |
+| 00:30 | reel de teste (21s) | P070 Dizer não para o que te esgota é dizer sim para o que te sustenta | 101 | cafe | Quantas vezes você disse sim querendo dizer não? |
 | 19:00 | carrossel (8) | P055 Não preciso que você concorde, preciso que você me ouça | PNSR | papel | Você não precisa que ele concorde. Precisa que ele ouça. |
 
 Aberturas: carta (06:00), pergunta direta (11:00), contraste (19:00). Nenhuma repete a cena curta do 19:00 de 08/12.
@@ -14,3 +15,5 @@ Reescrita: nenhuma por validação. Ajustes visuais: estático encurtado (assina
 Banco: nenhuma pauta nova. Depois deste lote: 12 pautas nunca usadas (9 carrosséis e 3 estáticos), além das antigas que já saíram da janela de 30 dias.
 Revisão visual: 16 imagens conferidas, nenhum texto cortado.
 Sem CTA de link na bio (link_bio_ativo = false). Nenhum tema de violência ou risco que exigisse Ligue 180.
+
+Reel de teste: pedido pelo Jordano em 09/12 às 00h30 para conferir o formato novo (texto animado, sem áudio). A partir do lote de 10/12, o reel ocupa o lugar do estático.
