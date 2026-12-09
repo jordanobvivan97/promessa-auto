@@ -4,7 +4,8 @@ Chamado pelo render.py quando "tipo" é "reel". Cada slide do post é uma "tela"
 os blocos de texto separados por linha em branco entram um de cada vez, com fade e leve subida.
 
 Gera na pasta do post:
-- reel.mp4   (H.264 + AAC, 30 fps; silencioso, ou com a faixa de marca.json "reel_audio" se existir)
+- reel.mp4   (H.264 + AAC, 30 fps; com narração quando o scripts/narrar.py passa as vozes;
+              sem narração, silencioso ou com a faixa de marca.json "reel_audio")
 - capa.jpg   (capa do Reel: primeira tela completa)
 - tela-NN.jpg (estado final de cada tela, para conferência visual)
 """
@@ -26,6 +27,7 @@ FADE = 0.45       # entrada de cada bloco
 SUBIDA = 26       # pixels que o bloco sobe enquanto aparece
 TROCA = 0.35      # fade de saída entre telas
 FIM_EXTRA = 1.0   # segura a última tela um pouco mais
+PAUSA_FALA = 0.35 # respiro depois de cada frase narrada
 
 
 def tempo_leitura(texto):
@@ -111,12 +113,18 @@ def suave(x):
     return x * x * (3 - 2 * x)
 
 
-def roteiro(post):
-    """Lista de (tela, base, camadas, tempos de entrada, duração da tela)."""
+def roteiro(post, duracoes=None):
+    """Lista de (base, camadas, entradas, duração, tema) por tela, e os inícios de cada fala no vídeo.
+
+    Sem narração, o tempo de cada bloco vem do número de palavras. Com narração, `duracoes` traz a
+    duração do áudio de cada bloco (na ordem das telas) e o bloco fica na tela o tempo da fala.
+    """
     t = R.TEMAS[post.get("tema", "papel")]
     marca = json.loads((R.RAIZ / "marca.json").read_text(encoding="utf-8"))["assinatura_rodape"]
-    telas = []
+    telas, falas = [], []
     n = len(post["slides"])
+    k = 0
+    inicio_tela = 0.0
     for i, s in enumerate(post["slides"]):
         base = fundo_tela(t, s, marca)
         camadas = layout_tela(t, s)
@@ -125,10 +133,17 @@ def roteiro(post):
         entradas, tempo = [], (-FADE if i == 0 else 0.25)
         for b in blocos:
             entradas.append(tempo)
-            tempo += FADE + tempo_leitura(b)
+            if duracoes:
+                inicio_fala = max(0.0, tempo + (FADE if i == 0 else 0.15))
+                falas.append(inicio_tela + inicio_fala)
+                tempo = inicio_fala + duracoes[k] + PAUSA_FALA
+            else:
+                tempo += FADE + tempo_leitura(b)
+            k += 1
         dur = tempo + (FIM_EXTRA if i == n - 1 else 0) + TROCA
         telas.append((base, camadas, entradas, dur, t))
-    return telas
+        inicio_tela += dur
+    return telas, falas
 
 
 def frames(telas):
@@ -147,13 +162,24 @@ def frames(telas):
             yield img
 
 
-def renderizar_reel(pasta):
+def duracao_audio(arq):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(arq)],
+                         capture_output=True, text=True, check=True).stdout
+    return float(out.strip())
+
+
+def renderizar_reel(pasta, vozes=None):
+    """vozes: lista de arquivos de áudio, um por bloco de texto, na ordem das telas (narração)."""
     pasta = Path(pasta)
     post = json.loads((pasta / "post.json").read_text(encoding="utf-8"))
+    total_blocos = sum(len(blocos_da_tela(s)) for s in post["slides"])
+    if vozes is not None and len(vozes) != total_blocos:
+        raise ValueError(f"narração com {len(vozes)} áudios para {total_blocos} blocos")
     for velho in list(pasta.glob("tela-*.jpg")) + list(pasta.glob("slide-*.jpg")) + [pasta / "capa.jpg", pasta / "reel.mp4"]:
         if velho.exists():
             velho.unlink()
-    telas = roteiro(post)
+    duracoes = [duracao_audio(v) for v in vozes] if vozes else None
+    telas, falas = roteiro(post, duracoes)
     saida = []
     for i, (base, camadas, entradas, dur, t) in enumerate(telas, 1):
         img = compor(base, camadas, [1] * len(camadas))
@@ -164,16 +190,31 @@ def renderizar_reel(pasta):
     duracao = sum(x[3] for x in telas)
 
     marca = json.loads((R.RAIZ / "marca.json").read_text(encoding="utf-8"))
-    audio = marca.get("reel_audio")
-    audio = (R.RAIZ / audio) if audio else None
+    musica = marca.get("reel_audio")
+    musica = (R.RAIZ / musica) if musica else None
+    if musica and not musica.exists():
+        musica = None
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
-    if audio and audio.exists():
-        cmd += ["-stream_loop", "-1", "-i", str(audio),
-                "-af", f"afade=t=out:st={max(0, duracao - 1.5):.2f}:d=1.5,volume=0.6"]
+    trilhas = []
+    for v, ini in zip(vozes or [], falas):
+        cmd += ["-i", str(v)]
+        ms = int(ini * 1000)
+        trilhas.append(f"aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}")
+    if musica:
+        cmd += ["-stream_loop", "-1", "-i", str(musica)]
+        vol = 0.12 if vozes else 0.6
+        trilhas.append(f"aresample=48000,aformat=channel_layouts=stereo,volume={vol},"
+                       f"afade=t=out:st={max(0, duracao - 1.5):.2f}:d=1.5")
+    if trilhas:
+        partes = [f"[{i + 1}:a]{f}[a{i}]" for i, f in enumerate(trilhas)]
+        entradas = "".join(f"[a{i}]" for i in range(len(trilhas)))
+        partes.append(f"{entradas}amix=inputs={len(trilhas)}:normalize=0:duration=longest,"
+                      f"apad,atrim=0:{duracao:.3f}[aout]")
+        cmd += ["-filter_complex", ";".join(partes), "-map", "0:v", "-map", "[aout]"]
     else:
-        cmd += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
-    cmd += ["-map", "0:v", "-map", "1:a", "-shortest",
+        cmd += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000", "-map", "0:v", "-map", "1:a"]
+    cmd += ["-shortest",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
             "-profile:v", "high", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
             "-movflags", "+faststart", str(pasta / "reel.mp4")]

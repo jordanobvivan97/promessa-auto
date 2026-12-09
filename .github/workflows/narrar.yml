@@ -1,0 +1,46 @@
+name: Narrar reels
+
+# Gera a voz dos reels com o ElevenLabs e remonta o vídeo no tempo da fala.
+# Roda sozinho quando um post entra na fila; se falhar, o GitHub avisa por e-mail
+# e o publicador espera até 60 min e depois publica o reel sem voz.
+on:
+  push:
+    branches: [main]
+    paths: ["fila/**/post.json", "teste/**/post.json", "marca.json"]
+  workflow_dispatch:
+    inputs:
+      pastas:
+        description: "Pastas para narrar (opcional; vazio = fila de hoje em diante)"
+        required: false
+        default: ""
+
+concurrency:
+  group: narrar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  narrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow requests
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Narrar
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          PASTAS: ${{ inputs.pastas }}
+        run: python scripts/narrar.py $PASTAS
+      - name: Gravar a narração
+        if: always()
+        run: |
+          git config user.name "agente-promessa"
+          git config user.email "agente-promessa@users.noreply.github.com"
+          git add -A fila teste 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Narração dos reels $(date -u +%F' '%H:%M) UTC" && git pull --rebase origin main && git push)

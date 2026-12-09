@@ -133,6 +133,8 @@ def publicar(pasta):
         cid = criar_containers(pasta, post, "raw")
     pub = chamar("POST", f"{IG_USER}/media_publish", creation_id=cid)
     info = chamar("GET", pub["id"], fields="id,permalink,timestamp")
+    if post["tipo"] == "reel" and voz_cfg().get("ativo") and not (pasta / "narrado.json").exists():
+        info["aviso"] = "publicado sem voz (narração não ficou pronta)"
     if FB_PAGE:
         try:
             info["facebook"] = publicar_facebook(pasta, post)
@@ -146,8 +148,13 @@ def publicar(pasta):
     print(f"Publicado {post['id']}: {info.get('permalink')}")
 
 
+def voz_cfg():
+    return json.loads((RAIZ / "marca.json").read_text(encoding="utf-8")).get("reel_voz") or {}
+
+
 def pendentes(agora):
     hoje = agora.date().isoformat()
+    voz = voz_cfg()
     lista = []
     for pj in sorted((RAIZ / "fila").glob("*/*/post.json")):
         pasta = pj.parent
@@ -168,6 +175,14 @@ def pendentes(agora):
             if not ((pasta / "reel.mp4").exists() and (pasta / "capa.jpg").exists()):
                 print(f"Reel sem reel.mp4/capa.jpg em {pasta}, pulando", file=sys.stderr)
                 continue
+            if voz.get("ativo") and not (pasta / "narrado.json").exists():
+                # espera a narração (workflow narrar.yml); passado o limite, publica sem voz e avisa
+                atraso = (agora.hour * 60 + agora.minute) - (h * 60 + m) if dia == hoje else 10**6
+                if atraso < voz.get("espera_max_min", 60):
+                    print(f"Reel {pasta} ainda sem narração; aguardando", file=sys.stderr)
+                    continue
+                print(f"AVISO: reel {pasta} sem narração depois de {voz.get('espera_max_min', 60)} min; "
+                      "publicando sem voz", file=sys.stderr)
         elif not list(pasta.glob("slide-*.jpg")):
             print(f"Sem imagens renderizadas em {pasta}, pulando", file=sys.stderr)
             continue

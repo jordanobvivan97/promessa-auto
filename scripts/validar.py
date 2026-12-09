@@ -85,12 +85,21 @@ def validar_post(pasta):
         erros.append("mais de 5 hashtags")
     if any(w in junto.lower() for w in SENSIVEIS) and not ("180" in p["legenda"] or "188" in p["legenda"]):
         erros.append("tema sensível sem indicação de ajuda (Ligue 180 / CVV 188) na legenda")
-    if "link na bio" in junto.lower():
-        marca = json.loads((RAIZ / "marca.json").read_text(encoding="utf-8"))
+    marca = json.loads((RAIZ / "marca.json").read_text(encoding="utf-8"))
+    cta = marca.get("cta_obrigatorio")
+    if cta:
+        alvo = " ".join(cta.lower().rstrip(".").split())
+        if alvo not in " ".join(p["legenda"].lower().split()):
+            erros.append(f"legenda sem o CTA obrigatório: '{cta}'")
+        if p["tipo"] in ("carrossel", "reel"):
+            ult = p["slides"][-1]
+            if alvo not in " ".join((ult.get("texto", "") + " " + ult.get("titulo", "")).lower().split()):
+                erros.append(f"último slide/tela sem o CTA obrigatório: '{cta}'")
+    if "link na bio" in junto.lower() or "link da bio" in junto.lower():
         if not marca.get("link_bio_ativo"):
             erros.append("CTA de link na bio, mas a página de vendas ainda não está ativa")
     usadas = pautas_recentes(excluir=pasta)
-    if p["pauta_id"] in usadas:
+    if p["pauta_id"] in usadas and not p.get("repost_de"):
         erros.append(f"pauta repetida nos últimos 30 dias: {usadas[p['pauta_id']]}")
     if p["tipo"] == "carrossel" and p["slides"][0]["layout"] != "capa":
         avisos.append("carrossel sem capa no primeiro slide")

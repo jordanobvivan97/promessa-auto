@@ -7,8 +7,9 @@ Este arquivo é o roteiro que o Claude segue toda noite, na tarefa agendada, par
 1. `marca.json`: horários, modo de aprovação e se o link da bio já está ativo.
 2. `metricas/freio.json` (se existir): o campo `posts_por_dia` manda no volume. Sem o arquivo, use `posts_por_dia` de `marca.json`.
 3. `metricas/posts.csv` (se existir): o que salvou e foi enviado mais. Só tire conclusão com 10 ou mais posts do mesmo tipo; abaixo disso, diga que a amostra é pequena e não mude a estratégia.
-4. `pautas/banco.json` e as pastas `fila/` e `publicados/` dos últimos 30 dias, para não repetir pauta, abertura nem estrutura.
-5. Os ebooks do projeto Promessa, para tirar o conteúdo da fonte. Nada de inventar dado, estudo ou estatística que não esteja neles.
+4. Reels dos últimos 2 dias: se algum `publicados/*/*/publicado.json` tiver `"aviso"` ou algum reel da fila de hoje não tiver `narrado.json`, a narração falhou (chave, crédito ou voz do ElevenLabs): avise no resumo final.
+5. `pautas/banco.json` e as pastas `fila/` e `publicados/` dos últimos 30 dias, para não repetir pauta, abertura nem estrutura.
+6. Os ebooks do projeto Promessa, para tirar o conteúdo da fonte. Nada de inventar dado, estudo ou estatística que não esteja neles.
 
 ## 2. Montar o lote de amanhã
 
@@ -18,9 +19,10 @@ Este arquivo é o roteiro que o Claude segue toda noite, na tarefa agendada, par
 - Varie a abertura: carta, pergunta direta, cena curta (história em terceira pessoa), contraste "isso x aquilo", lista prática. Não repita o mesmo tipo de abertura no mesmo dia.
 - Carrossel: 5 a 8 slides. Slide 1 é `capa`; o último é `fechamento` com um pedido de ação (salvar, enviar para alguém, comentar). Um slide, uma ideia.
 - Reel (texto animado, vídeo 1080x1920): `"tipo": "reel"`, de 3 a 5 telas, todas com layout `frase` e campo `texto` (a primeira pode ter `etiqueta`). Dentro de cada tela, os blocos separados por linha em branco entram um de cada vez; cada bloco com 1 a 2 linhas curtas. Tela 1 é o gancho e já aparece no primeiro quadro. A última tela é a frase central do post. No máximo 70 palavras somando as telas; mire em 15 a 25 segundos (o render mostra a duração). Pedido de ação (salvar, enviar, comentar) vai na legenda, não na tela. Pautas do banco com formato `estatico` servem de base para o reel; pauta nova de reel entra no banco com formato `reel`.
-- Áudio do reel: sai silencioso, a não ser que `marca.json` tenha `reel_audio` apontando para uma faixa livre de direitos dentro do repositório.
+- Narração do reel: com `reel_voz.ativo` em `marca.json`, o texto de cada tela é lido pela voz da Fernanda (ElevenLabs). A narração NÃO roda nesta sessão: depois do push, o workflow `narrar.yml` do GitHub gera a voz, remonta o `reel.mp4` no tempo da fala e grava `narrado.json`. Por isso o texto da tela precisa soar bem em voz alta: escrever como se fala, sem "x" de contraste, sem abreviação, sem símbolo, sem emoji. A `etiqueta` não é narrada. Se a narração não ficar pronta até 60 min depois do horário, o publicador solta o reel sem voz e grava `"aviso"` no `publicado.json`.
+- Trilha: `reel_audio` em `marca.json` (opcional) aponta para uma faixa livre de direitos no repositório; com narração ela entra bem baixa.
 - Legenda: 3 a 6 linhas curtas, uma pergunta ou convite, no máximo 5 hashtags.
-- CTA de "link na bio" só quando `link_bio_ativo` for `true`.
+- CTA obrigatório (`cta_obrigatorio` em `marca.json`, hoje "Guia completo no link da bio."): vai no fim de todo post. Carrossel: no texto do slide `fechamento`, depois do pedido de ação. Reel: numa última tela só com ele ("Guia completo\nno link da bio."), que também é narrada. Legenda: última linha antes das hashtags. O validador recusa post sem ele. CTA de link na bio só vale enquanto `link_bio_ativo` for `true`.
 
 ## 3. Regras de escrita (não negociáveis)
 
