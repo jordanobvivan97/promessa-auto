@@ -1,7 +1,7 @@
 {
-  "gerado_em": "2026-12-09",
+  "gerado_em": "2026-12-10",
   "janela_dias": 60,
-  "posts_na_janela": 58,
+  "posts_na_janela": 61,
   "min_posts_por_grupo": 10,
   "diferenca_min": 0.3,
   "conclusoes": [],
@@ -9,23 +9,23 @@
     "tipo": [
       {
         "valor": "carrossel",
-        "posts": 38,
+        "posts": 40,
         "mediana_alcance": 17.5,
         "mediana_salvos_envios": 0.0
       },
       {
         "valor": "estatico",
-        "posts": 20,
-        "mediana_alcance": 14.5,
-        "mediana_salvos_envios": 0.0
+        "posts": 21,
+        "mediana_alcance": 15.0,
+        "mediana_salvos_envios": 0
       }
     ],
     "horario": [
       {
         "valor": "06:00",
-        "posts": 18,
+        "posts": 19,
         "mediana_alcance": 17.0,
-        "mediana_salvos_envios": 0.0
+        "mediana_salvos_envios": 0
       },
       {
         "valor": "08:40",
@@ -35,9 +35,9 @@
       },
       {
         "valor": "11:00",
-        "posts": 18,
-        "mediana_alcance": 14.0,
-        "mediana_salvos_envios": 0.0
+        "posts": 19,
+        "mediana_alcance": 15.0,
+        "mediana_salvos_envios": 0
       },
       {
         "valor": "12:40",
@@ -47,14 +47,14 @@
       },
       {
         "valor": "19:00",
-        "posts": 19,
-        "mediana_alcance": 19.0,
-        "mediana_salvos_envios": 0
+        "posts": 20,
+        "mediana_alcance": 18.5,
+        "mediana_salvos_envios": 0.0
       },
       {
         "valor": "21:00",
         "posts": 1,
-        "mediana_alcance": 32.0,
+        "mediana_alcance": 38.0,
         "mediana_salvos_envios": 2.0
       }
     ],
@@ -62,29 +62,29 @@
     "tema": [
       {
         "valor": "cafe",
-        "posts": 19,
+        "posts": 20,
         "mediana_alcance": 15.0,
-        "mediana_salvos_envios": 0
+        "mediana_salvos_envios": 0.0
       },
       {
         "valor": "papel",
-        "posts": 19,
+        "posts": 20,
         "mediana_alcance": 18.0,
-        "mediana_salvos_envios": 0
+        "mediana_salvos_envios": 0.0
       },
       {
         "valor": "rose",
-        "posts": 20,
+        "posts": 21,
         "mediana_alcance": 19.0,
-        "mediana_salvos_envios": 0.0
+        "mediana_salvos_envios": 0
       }
     ],
     "ebook": [
       {
         "valor": "101",
-        "posts": 10,
-        "mediana_alcance": 14.0,
-        "mediana_salvos_envios": 0.0
+        "posts": 11,
+        "mediana_alcance": 15.0,
+        "mediana_salvos_envios": 0
       },
       {
         "valor": "DETOX",
@@ -100,15 +100,15 @@
       },
       {
         "valor": "MQSE",
-        "posts": 8,
-        "mediana_alcance": 15.5,
-        "mediana_salvos_envios": 0.0
+        "posts": 9,
+        "mediana_alcance": 19.0,
+        "mediana_salvos_envios": 0
       },
       {
         "valor": "PNSR",
-        "posts": 14,
-        "mediana_alcance": 17.5,
-        "mediana_salvos_envios": 0.0
+        "posts": 15,
+        "mediana_alcance": 17.0,
+        "mediana_salvos_envios": 0
       }
     ]
   }

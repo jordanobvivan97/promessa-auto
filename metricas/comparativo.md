@@ -1,6 +1,6 @@
-# Comparativo de desempenho (2026-12-09)
+# Comparativo de desempenho (2026-12-10)
 
-Últimos 60 dias, 58 posts com alcance maduro. Grupo só entra na comparação com 10+ posts; diferença só conta a partir de 30% na mediana. Sugestões, não mudanças automáticas.
+Últimos 60 dias, 61 posts com alcance maduro. Grupo só entra na comparação com 10+ posts; diferença só conta a partir de 30% na mediana. Sugestões, não mudanças automáticas.
 
 ## Conclusões
 
@@ -10,19 +10,19 @@
 
 | Grupo | Posts | Alcance (mediana) | Salvos + envios (mediana) |
 |---|---|---|---|
-| carrossel | 38 | 17.5 | 0 |
-| estatico | 20 | 14.5 | 0 |
+| carrossel | 40 | 17.5 | 0 |
+| estatico | 21 | 15 | 0 |
 
 ## Por horário
 
 | Grupo | Posts | Alcance (mediana) | Salvos + envios (mediana) |
 |---|---|---|---|
-| 06:00 | 18 | 17 | 0 |
+| 06:00 | 19 | 17 | 0 |
 | 08:40 (amostra pequena) | 1 | 18 | 0 |
-| 11:00 | 18 | 14 | 0 |
+| 11:00 | 19 | 15 | 0 |
 | 12:40 (amostra pequena) | 1 | 16 | 1 |
-| 19:00 | 19 | 19 | 0 |
-| 21:00 (amostra pequena) | 1 | 32 | 2 |
+| 19:00 | 20 | 18.5 | 0 |
+| 21:00 (amostra pequena) | 1 | 38 | 2 |
 
 ## Por CTA
 
@@ -33,16 +33,16 @@
 
 | Grupo | Posts | Alcance (mediana) | Salvos + envios (mediana) |
 |---|---|---|---|
-| cafe | 19 | 15 | 0 |
-| papel | 19 | 18 | 0 |
-| rose | 20 | 19 | 0 |
+| cafe | 20 | 15 | 0 |
+| papel | 20 | 18 | 0 |
+| rose | 21 | 19 | 0 |
 
 ## Por ebook
 
 | Grupo | Posts | Alcance (mediana) | Salvos + envios (mediana) |
 |---|---|---|---|
-| 101 | 10 | 14 | 0 |
+| 101 | 11 | 15 | 0 |
 | DETOX | 15 | 17 | 0 |
 | MLI | 11 | 19 | 0 |
-| MQSE (amostra pequena) | 8 | 15.5 | 0 |
-| PNSR | 14 | 17.5 | 0 |
+| MQSE (amostra pequena) | 9 | 19 | 0 |
+| PNSR | 15 | 17 | 0 |
