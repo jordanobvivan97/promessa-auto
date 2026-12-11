@@ -4,46 +4,26 @@
   "ebook": "PNSR",
   "tipo": "carrossel",
   "horario": "19:00",
-  "tema": "papel",
+  "tema": "branco",
   "cta": 0,
   "slides": [
     {
-      "layout": "capa",
-      "etiqueta": "Frases de emergência",
-      "titulo": "Ela começou\na falar.\nEle cortou\nno meio.",
-      "subtitulo": "E, mais uma vez,\nela deixou para lá."
+      "layout": "relato",
+      "texto": "Vinte anos de casada e eu quase nunca conseguia terminar uma frase na frente dele. Ele sempre cortava no meio.\n\nOntem, no jantar com os filhos, aconteceu de novo. Eu respirei, olhei para ele e disse com calma: eu ainda não terminei.\n\nA mesa ficou em silêncio. Ele não disse nada. E eu terminei a frase."
     },
     {
-      "layout": "texto",
-      "titulo": "Na hora,\na cabeça trava",
-      "texto": "Por isso ajuda ter\numa frase pronta.\n\nCurta. Calma.\nSua."
+      "layout": "relato",
+      "texto": "Não precisei gritar.\nNão precisei explicar.\n\nSó precisei de uma frase pronta, dita com calma, olhando nos olhos."
     },
     {
-      "layout": "texto",
-      "titulo": "Quando te\ninterrompem",
-      "texto": "\"Eu ainda\nnão terminei.\"\n\nCom calma.\nOlhando nos olhos."
+      "layout": "relato",
+      "texto": "Na hora, a cabeça trava. Por isso a frase tem que vir antes.\n\nHoje eu tenho outras guardadas:\n\n\"Não vou continuar essa conversa nesse tom.\"\n\n\"Preciso pensar antes de responder.\""
     },
     {
-      "layout": "texto",
-      "titulo": "Quando o tom\npassa do ponto",
-      "texto": "\"Não vou continuar\nessa conversa\nnesse tom.\n\nQuando der para falar\ncom respeito,\neu estou aqui.\""
-    },
-    {
-      "layout": "texto",
-      "titulo": "Quando você\ncomeçou mal",
-      "texto": "\"Comecei essa conversa\nde um jeito\nque não foi bom.\nPosso recomeçar?\"\n\nRecomeçar também\né se posicionar."
-    },
-    {
-      "layout": "texto",
-      "titulo": "Quando precisa\nde tempo",
-      "texto": "\"Preciso pensar\nantes de responder.\nPosso te dar\numa resposta amanhã?\""
-    },
-    {
-      "layout": "fechamento",
-      "titulo": "Você não precisa\nser perfeita.\nPrecisa ser\nconsistente.",
-      "texto": "Salve e escolha\numa para treinar.\n\nSe você se viu nesse post,\no guia completo está\nno link da bio."
+      "layout": "relato",
+      "texto": "Salve e escolha\na sua frase.\n\nSe você se viu nesse post,\no guia completo está\nno link da bio."
     }
   ],
-  "legenda": "Na conversa difícil, a cabeça trava. A frase certa só aparece horas depois, quando já passou.\n\nPor isso vale ter algumas prontas. Ditas com calma, sem levantar a voz.\n\nQual delas você mais precisava ter dito essa semana?\n\nSe você se viu nesse post, o guia completo está no link da bio.\n\n#comunicacao #relacionamento #mulheres40mais #amorproprio #limites",
-  "observacao_interna": "Promessa Não Sustenta Relacionamento, Categoria 1 (Script 1 'Eu ainda não terminei', dito com calma mantendo contato visual; Script 4 'Preciso pensar sobre isso antes de responder. Posso te dar uma resposta amanhã?'), Categoria 3 (Script 13 'Comecei essa conversa de um jeito que não foi bom. Posso recomeçar?'; Script 15 'Não vou continuar essa conversa nesse tom. Quando você estiver pronta para conversar com respeito, eu estou aqui') e Guia Rápido ('Você não precisa ser perfeita. Precisa ser consistente'). Sem o script dos 20 minutos (P014, 19/11) e sem os scripts de defensividade de P055 (09/12). Abertura: cena curta."
+  "legenda": "Tem mulher que passa anos sem terminar uma frase dentro de casa. Não por falta do que dizer, mas porque alguém sempre corta antes.\n\nUma frase curta, dita com calma, pode mudar o rumo de uma conversa.\n\nQual frase você queria ter pronta na última conversa difícil?\n\nSe você se viu nesse post, o guia completo está no link da bio.\n\n#comunicacao #relacionamento #mulheres40mais #amorproprio #limites",
+  "observacao_interna": "Formato relato (estreia). Cena ilustrativa, não é caso real. Promessa Não Sustenta Relacionamento, Categoria 1, Script 1 ('Eu ainda não terminei. Preciso terminar o que estava dizendo.', dito com calma, mantendo contato visual), Script 4 ('Preciso pensar sobre isso antes de responder') e Script 15 ('Não vou continuar essa conversa nesse tom'). Substituiu o carrossel P056 de mesmo horário, mesma pauta e mesmo CTA. Sem o script dos 20 minutos (P014, 19/11). Abertura: cena curta."
 }
