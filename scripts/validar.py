@@ -12,7 +12,14 @@ RAIZ = Path(__file__).resolve().parent.parent
 PROIBIDOS = ["—", "–"]  # travessões: regra da marca
 JARGAO = ["gatilho mental", "high value", "energia masculina", "vibrar alto", "mulher de valor", "narcisista"]
 SENSIVEIS = ["violência", "agress", "abuso", "bate", "ameaça", "suicíd", "medo constante"]
-LAYOUTS = {"capa", "texto", "lista", "frase", "fechamento"}
+LAYOUTS = {"capa", "texto", "lista", "frase", "fechamento", "relato"}
+RELATO_DESDE = "2026-12-12"  # a partir deste lote, todo dia leva pelo menos 1 post no formato relato
+FALSO_REAL = ["história real", "historia real", "relato real", "aconteceu de verdade", "caso real", "relato de seguidora",
+              "mensagem de seguidora", "uma seguidora me"]
+
+
+def eh_relato(p):
+    return bool(p.get("slides")) and all(s.get("layout") == "relato" for s in p["slides"])
 
 
 def pautas_recentes(dias=30, excluir=None):
@@ -136,7 +143,23 @@ def validar_post(pasta):
     usadas = pautas_recentes(excluir=pasta)
     if p["pauta_id"] in usadas and not p.get("repost_de"):
         erros.append(f"pauta repetida nos últimos 30 dias: {usadas[p['pauta_id']]}")
-    if p["tipo"] == "carrossel" and p["slides"][0]["layout"] != "capa":
+    lays = {s.get("layout") for s in p["slides"]}
+    if "relato" in lays:
+        if not eh_relato(p):
+            erros.append("formato relato: todos os slides usam o layout 'relato' (sem misturar com capa, texto etc.)")
+        if p["tipo"] not in ("carrossel", "estatico"):
+            erros.append("formato relato só vale para carrossel ou estático")
+        if p.get("tema") != "branco":
+            erros.append("formato relato usa o tema 'branco'")
+        if p["tipo"] == "carrossel" and not (3 <= n <= 6):
+            erros.append("relato em carrossel: 3 a 6 slides")
+        if any(not s.get("texto") for s in p["slides"]):
+            erros.append("no relato, todo slide tem 'texto'")
+        if any(f in junto.lower() for f in FALSO_REAL):
+            erros.append("relato é história ilustrativa: não apresentar como real nem como relato de seguidora")
+    elif p.get("tema") == "branco":
+        erros.append("o tema 'branco' é exclusivo do formato relato")
+    if p["tipo"] == "carrossel" and p["slides"][0]["layout"] not in ("capa", "relato"):
         avisos.append("carrossel sem capa no primeiro slide")
     return erros, avisos
 
@@ -158,10 +181,16 @@ def checar_mistura(pasta_dia):
         if q.get("repost_de") or q.get("teste"):
             continue
         tem[q["tipo"]] = tem.get(q["tipo"], 0) + 1
+    erros = []
+    if dia >= RELATO_DESDE:
+        relatos = [pj for pj in Path(pasta_dia).glob("*/post.json")
+                   if eh_relato(json.loads(pj.read_text(encoding="utf-8")))]
+        if not relatos:
+            erros.append("o lote precisa de pelo menos 1 post no formato relato (layout 'relato', tema 'branco')")
     if tem != esperado:
-        return [f"mistura do dia errada: tem {tem}, o esperado para {dia} é {esperado} "
+        return erros + [f"mistura do dia errada: tem {tem}, o esperado para {dia} é {esperado} "
                 f"(python scripts/comparar.py --mistura {dia})"]
-    return []
+    return erros
 
 
 def main(alvos):

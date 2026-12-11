@@ -19,6 +19,8 @@ TEMAS = {
     "papel": {"fundo": "#F4EDE3", "texto": "#3B2A22", "suave": "#8C6E5D", "acento": "#B5643C", "linha": "#DCCBB8"},
     "cafe": {"fundo": "#2E211B", "texto": "#F4EDE3", "suave": "#C9B5A3", "acento": "#E0A27C", "linha": "#4A372D"},
     "rose": {"fundo": "#EAD6CC", "texto": "#3B2A22", "suave": "#7E5D50", "acento": "#9E4F35", "linha": "#D3B9AC"},
+    # formato relato: fundo branco, letra de mão, cara de desabafo (só com layout "relato")
+    "branco": {"fundo": "#FFFFFF", "texto": "#141414", "suave": "#8A8A8A", "acento": "#141414", "linha": "#E6E6E6"},
 }
 
 
@@ -28,6 +30,7 @@ def fonte(nome, tam, peso=None):
         "serif_it": "Lora-Italic-Variable.ttf",
         "sans": "Inter-Medium.otf",
         "sans_b": "Inter-SemiBold.otf",
+        "mao": "Mali-SemiBold.ttf",
     }[nome]
     f = ImageFont.truetype(str(FONTES / caminho), tam)
     if peso and nome.startswith("serif"):
@@ -202,10 +205,23 @@ def slide_fechamento(draw, t, s, marca, n, total):
     rodape(draw, t, marca, n, total)
 
 
+def slide_relato(draw, t, s, arroba):
+    """Formato relato: história curta em letra de mão, alinhada à esquerda, em fundo branco."""
+    m = 84
+    topo, base = 130, H - 230
+    f, linhas, tam, alt = bloco_ajustado(draw, s["texto"], "mao", None, W - 2 * m, base - topo, 66, 40, 1.42)
+    y = topo + (base - topo - alt) // 2
+    escrever(draw, m, y, linhas, f, tam, t["texto"], 1.42)
+    if arroba:
+        fa = fonte("mao", 32)
+        draw.text(((W - draw.textlength(arroba, font=fa)) / 2, H - 150), arroba, font=fa, fill=t["suave"])
+
+
 def renderizar(pasta):
     pasta = Path(pasta)
     post = json.loads((pasta / "post.json").read_text(encoding="utf-8"))
-    marca = json.loads((RAIZ / "marca.json").read_text(encoding="utf-8"))["assinatura_rodape"]
+    cfg = json.loads((RAIZ / "marca.json").read_text(encoding="utf-8"))
+    marca = cfg["assinatura_rodape"]
     t = TEMAS[post.get("tema", "papel")]
     slides = post["slides"]
     total = len(slides)
@@ -226,6 +242,8 @@ def renderizar(pasta):
             slide_frase(d, t, s, marca, n if total > 1 else None, total if total > 1 else None)
         elif lay == "fechamento":
             slide_fechamento(d, t, s, marca, n, total)
+        elif lay == "relato":
+            slide_relato(d, t, s, cfg.get("arroba", ""))
         else:
             raise ValueError(f"Layout desconhecido: {lay}")
         arq = pasta / f"slide-{n:02d}.jpg"
