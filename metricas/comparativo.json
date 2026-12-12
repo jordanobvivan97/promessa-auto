@@ -1,7 +1,7 @@
 {
-  "gerado_em": "2026-12-11",
+  "gerado_em": "2026-12-12",
   "janela_dias": 60,
-  "posts_na_janela": 64,
+  "posts_na_janela": 67,
   "min_posts_por_grupo": 10,
   "diferenca_min": 0.3,
   "conclusoes": [],
@@ -9,23 +9,29 @@
     "tipo": [
       {
         "valor": "carrossel",
-        "posts": 42,
+        "posts": 43,
         "mediana_alcance": 18.0,
-        "mediana_salvos_envios": 0.0
+        "mediana_salvos_envios": 0
       },
       {
         "valor": "estatico",
-        "posts": 22,
-        "mediana_alcance": 15.5,
-        "mediana_salvos_envios": 0.0
+        "posts": 23,
+        "mediana_alcance": 16.0,
+        "mediana_salvos_envios": 0
+      },
+      {
+        "valor": "reel",
+        "posts": 1,
+        "mediana_alcance": 16.0,
+        "mediana_salvos_envios": 0
       }
     ],
     "horario": [
       {
         "valor": "06:00",
-        "posts": 20,
-        "mediana_alcance": 17.5,
-        "mediana_salvos_envios": 0.0
+        "posts": 21,
+        "mediana_alcance": 17.0,
+        "mediana_salvos_envios": 0
       },
       {
         "valor": "08:40",
@@ -35,9 +41,9 @@
       },
       {
         "valor": "11:00",
-        "posts": 20,
+        "posts": 21,
         "mediana_alcance": 15.0,
-        "mediana_salvos_envios": 0.0
+        "mediana_salvos_envios": 0
       },
       {
         "valor": "12:40",
@@ -47,58 +53,65 @@
       },
       {
         "valor": "19:00",
-        "posts": 21,
+        "posts": 22,
         "mediana_alcance": 19.0,
-        "mediana_salvos_envios": 0
+        "mediana_salvos_envios": 0.0
       },
       {
         "valor": "21:00",
         "posts": 1,
-        "mediana_alcance": 44.0,
+        "mediana_alcance": 45.0,
         "mediana_salvos_envios": 2.0
       }
     ],
     "cta": [
       {
         "valor": "0",
-        "posts": 1,
+        "posts": 2,
         "texto": "Se você se viu nesse vídeo, o guia completo está no link da bio.",
         "mediana_alcance": 22.0,
-        "mediana_salvos_envios": 0
+        "mediana_salvos_envios": 0.0
       },
       {
         "valor": "1",
-        "posts": 1,
+        "posts": 2,
         "texto": "Eu escrevi um guia sobre esse ciclo. Tá no link do perfil.",
-        "mediana_alcance": 41.0,
-        "mediana_salvos_envios": 1.0
+        "mediana_alcance": 47.0,
+        "mediana_salvos_envios": 0.5
       },
       {
         "valor": "2",
         "posts": 1,
         "texto": "Quer entender por que isso se repete? O guia tá no link da bio 🤍",
-        "mediana_alcance": 14.0,
+        "mediana_alcance": 20.0,
         "mediana_salvos_envios": 1.0
+      },
+      {
+        "valor": "3",
+        "posts": 1,
+        "texto": "Promessa não sustenta relacionamento. O que muda é o que você faz. Guia no link da bio.",
+        "mediana_alcance": 12.0,
+        "mediana_salvos_envios": 0
       }
     ],
     "tema": [
       {
         "valor": "cafe",
-        "posts": 21,
+        "posts": 22,
         "mediana_alcance": 16.0,
-        "mediana_salvos_envios": 0
+        "mediana_salvos_envios": 0.0
       },
       {
         "valor": "papel",
-        "posts": 21,
+        "posts": 22,
         "mediana_alcance": 18.0,
-        "mediana_salvos_envios": 0
+        "mediana_salvos_envios": 0.0
       },
       {
         "valor": "rose",
-        "posts": 22,
+        "posts": 23,
         "mediana_alcance": 19.0,
-        "mediana_salvos_envios": 0.0
+        "mediana_salvos_envios": 0
       }
     ],
     "ebook": [
@@ -110,9 +123,9 @@
       },
       {
         "valor": "DETOX",
-        "posts": 16,
-        "mediana_alcance": 18.0,
-        "mediana_salvos_envios": 0.0
+        "posts": 17,
+        "mediana_alcance": 17.0,
+        "mediana_salvos_envios": 0
       },
       {
         "valor": "MLI",
@@ -122,15 +135,15 @@
       },
       {
         "valor": "MQSE",
-        "posts": 9,
-        "mediana_alcance": 19.0,
-        "mediana_salvos_envios": 0
+        "posts": 10,
+        "mediana_alcance": 20.5,
+        "mediana_salvos_envios": 0.0
       },
       {
         "valor": "PNSR",
-        "posts": 16,
-        "mediana_alcance": 17.5,
-        "mediana_salvos_envios": 0.0
+        "posts": 17,
+        "mediana_alcance": 18.0,
+        "mediana_salvos_envios": 0
       }
     ]
   }

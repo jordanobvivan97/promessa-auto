@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-11T03:31",
+  "atualizado_em": "2026-12-12T03:24",
   "posts_por_dia": 3,
-  "mediana_recente": 32,
+  "mediana_recente": 26,
   "posts_recentes": 7,
-  "mediana_anterior": 18.0,
+  "mediana_anterior": 19.0,
   "posts_anteriores": 42,
   "janelas_estaveis": 1,
   "motivo": "amostra insuficiente (menos de 10 posts por janela)",

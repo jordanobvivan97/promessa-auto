@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-11",
+  "atualizado_em": "2026-12-12",
   "vale_a_partir_de": "2026-12-10",
   "posts_por_dia": 3,
   "por_dia": {
@@ -10,16 +10,16 @@
   "estatico_em_teste": true,
   "mudou": false,
   "anterior": null,
-  "motivo": "amostra insuficiente nos últimos 21 dias: 16 carrossel, 0 reel, 9 estatico (mínimo 10 de cada para comparar)",
+  "motivo": "amostra insuficiente nos últimos 21 dias: 15 carrossel, 1 reel, 9 estatico (mínimo 10 de cada para comparar)",
   "amostra": {
-    "carrossel": 16,
-    "reel": 0,
+    "carrossel": 15,
+    "reel": 1,
     "estatico": 9
   },
   "medianas": {
     "carrossel": {
-      "alcance": 22.5,
-      "salvos_envios": 0.0
+      "alcance": 26.0,
+      "salvos_envios": 0
     }
   },
   "ultima_mudanca": null
